@@ -1,0 +1,38 @@
+# Production: only the app. It connects to the existing Postgres server (DATABASE_URL in .env)
+# and sits behind the server's reverse proxy (TLS). See deploy/ubuntu.md.
+#
+#   docker compose up -d --build
+#
+# Local development with a throw-away Postgres:
+#
+#   docker compose --profile dev up --build
+#   (then set DATABASE_URL=postgresql+psycopg://visionpark:visionpark@db:5432/visionpark in .env)
+
+services:
+  app:
+    build: .
+    image: visionpark:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"   # only the local reverse proxy talks to it
+    volumes:
+      - ${DATA_PATH:-/srv/visionpark/data}:/data
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  db:
+    profiles: ["dev"]
+    image: postgres:16
+    environment:
+      POSTGRES_USER: visionpark
+      POSTGRES_PASSWORD: visionpark
+      POSTGRES_DB: visionpark
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

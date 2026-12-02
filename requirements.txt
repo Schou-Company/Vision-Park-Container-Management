@@ -1,0 +1,15 @@
+# Pinned: the PDF parsers were validated against the receipt archive with exactly this pypdf version.
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+SQLAlchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+pydantic==2.14.4
+pydantic-settings==2.16.3
+pypdf==7.2.0
+httpx==0.29.0
+msal==1.39.0
+PyJWT[crypto]==2.15.1
+APScheduler==3.11.3
+python-multipart==0.0.34
+tzdata==2026.6
