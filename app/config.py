@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     # ---- Intake (replaces the Logic App) ----
     # off: do nothing | shadow: read mail + parse + store results, never touch the mailbox
     # or create containers | live: full processing
-    intake_mode: Literal["off", "shadow", "live"] = "off"
+    intake_mode: Literal["off", "shadow", "live"] = "shadow"
     intake_interval_seconds: int = 60
     intake_senders: str = "mail_agent@picit.dk,NoReply@ancotrans.dk"
     intake_subject_contains: str = "Transportkvittering"
@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     # ---- Email notifications ----
     # live: real recipients | redirect: everything to email_redirect_to, marked [TEST] | off: nothing
     email_mode: Literal["live", "redirect", "off"] = "redirect"
-    email_redirect_to: str = ""
+    email_redirect_to: str = "tamhar@schou.com"
 
     # ---- Misc ----
     export_api_key: str = ""  # enables /api/export/*.csv with ?key=... for Excel "From Web"
